@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anna Muñoz</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="artifact-thumbnail" href="thumb.jpg">
@@ -139,10 +144,9 @@ section { scroll-margin-top: 72px; }
   .files { display: block; margin: 0; }
   .file { position: absolute; width: 300px; }
   .file:nth-child(1) { left: 4%;  top: 2%;  --r: -3deg; }
-  .file:nth-child(2) { left: 0;   top: 50%; --r: 2deg; }
-  .file:nth-child(3) { right: 3%; top: 0;   --r: 3deg; }
-  .file:nth-child(4) { right: 0;  top: 48%; --r: -2deg; }
-  .file:nth-child(5) { left: calc(50% - 150px); bottom: 0; --r: -3deg; }
+  .file:nth-child(2) { right: 3%; top: 0;   --r: 3deg; }
+  .file:nth-child(3) { left: 2%;  bottom: 2%; --r: 2deg; }
+  .file:nth-child(4) { right: 4%; bottom: 0; --r: -3deg; }
   .ctx { display: block; position: absolute; left: calc(4% + 300px); top: 30px; width: 170px; padding: 6px; border-radius: 12px; background: rgba(255,255,255,.96); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.14); font-size: 15px; color: #222; pointer-events: none; }
   .ctx span { display: block; padding: 3px 12px; border-radius: 6px; }
   .ctx span:first-child { background: var(--blue); color: #fff; }
@@ -173,10 +177,28 @@ dialog::backdrop { background: rgba(20,20,26,.55); backdrop-filter: blur(6px); -
 .win .y { background: #febc2e; }
 .win .g { background: #28c840; }
 .win .ttl { flex: 1; text-align: center; font-size: 14px; color: #555; margin-right: 55px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.win video { display: block; width: 100%; max-height: calc(100vh - 160px); background: #000; }
-.win .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; font-size: 15px; flex-wrap: wrap; }
-.win .foot a { color: var(--blue); }
-.win.vertical { max-width: 420px; margin: 0 auto; }
+.win { display: flex; flex-direction: column; max-height: calc(100vh - 40px); }
+.stage { background: #000; flex: none; }
+.stage video { display: block; width: 100%; max-height: 56vh; background: #000; }
+.stage iframe { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 62vh; border: 0; }
+.stage .still { display: block; width: 100%; max-height: 62vh; object-fit: contain; background: #111; }
+.stage .stillink { position: relative; display: block; }
+.stage .stillink:hover .play { transform: scale(1.12); }
+.stage .gallery { display: flex; gap: 12px; overflow-x: auto; padding: 14px; background: #f3f3f5; scroll-snap-type: x mandatory; }
+.stage .gallery img { height: min(44vh, 380px); max-width: 80vw; object-fit: contain; width: auto; border-radius: 8px; flex: none; scroll-snap-align: center; box-shadow: 0 6px 18px rgba(0,0,0,.12); background: #fff; }
+.win .foot { padding: 16px 20px 20px; overflow-y: auto; }
+.win .foot h3 { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+.win .foot .course { margin: 2px 0 0; font-size: 13px; color: var(--blue); font-weight: 500; }
+.win .foot p { margin: 10px 0 0; color: #444; font-size: 15px; line-height: 1.6; max-width: 72ch; }
+.win .foot .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.win .foot .tags span { font-size: 13px; padding: 3px 12px; border-radius: 999px; background: #f1f1f4; color: #333; }
+.win .foot .tags span.app { display: inline-flex; align-items: center; gap: 7px; padding: 3px 12px 3px 4px; background: #fff; border: 1px solid #e3e3e8; font-weight: 500; color: #222; }
+.win .foot .tags span.app b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; font-size: 10.5px; font-weight: 700; letter-spacing: -.2px; }
+.win .foot a { display: inline-block; margin-top: 12px; color: var(--blue); font-size: 15px; }
+.win .foot a + a { margin-left: 18px; }
+.win.vertical { max-width: 460px; margin: 0 auto; }
+.win.vertical .stage video { max-height: 60vh; }
+.stage .hint { margin: 0; padding: 0 14px 10px; background: #f3f3f5; font-size: 13px; color: #888; text-align: center; }
 </style>
 
 <nav class="nav" aria-label="Secciones">
@@ -258,27 +280,27 @@ dialog::backdrop { background: rgba(20,20,26,.55); backdrop-filter: blur(6px); -
       <div class="tiles">
         <div class="tile">
           <span class="num">(01)</span>
-          <button type="button" data-video="v/lo-que-hay-detras-teaser.mp4" data-title="lo_que_hay_detras_teaser.mp4" data-poster="img/lo-que-hay-detras.jpg">
+          <button type="button" data-work="teaser">
             <span class="shot"><img src="img/lo-que-hay-detras.jpg" alt="Frame del teaser Lo que hay detrás"><span class="play"></span></span>
           </button>
           <span class="tag" style="background: var(--yellow)">teaser · Lo que hay detrás</span>
-          <span class="meta">documental · edición</span>
+          <span class="meta">documental · Premiere · 2026</span>
         </div>
         <div class="tile">
           <span class="num">(02)</span>
-          <button type="button" data-video="v/titulos-agustin.mp4" data-title="titulos_lo_que_hay_detras.mp4" data-poster="img/titulos-agustin.jpg">
+          <button type="button" data-work="titulos">
             <span class="shot"><img src="img/titulos-agustin.jpg" alt="Frame de la secuencia de títulos"><span class="play"></span></span>
           </button>
           <span class="tag" style="background: var(--green)">títulos · After Effects</span>
-          <span class="meta">secuencia de títulos del documental</span>
+          <span class="meta">motion graphics · After Effects · 2026</span>
         </div>
         <div class="tile">
           <span class="num">(03)</span>
-          <button type="button" data-video="v/la-ultima-alianza-intro.mp4" data-title="la_ultima_alianza_intro.mp4" data-poster="img/la-ultima-alianza.jpg" data-link="https://drive.google.com/file/d/10Z96W_5z4sR1mcmTiNTd3_64eZciDWOL/view?usp=sharing">
+          <button type="button" data-work="alianza">
             <span class="shot"><img src="img/la-ultima-alianza.jpg" alt="Frame de la intro de La última alianza"><span class="play"></span></span>
           </button>
           <span class="tag" style="background: var(--blue-soft)">intro · La última alianza</span>
-          <span class="meta">intro de serie · edición y motion</span>
+          <span class="meta">intro de serie ficticia · After Effects · 2026</span>
         </div>
       </div>
     </div>
@@ -291,32 +313,27 @@ dialog::backdrop { background: rgba(20,20,26,.55); backdrop-filter: blur(6px); -
           <h2 class="h-big">más<br><span class="sel"><i></i>trabajos<i></i></span></h2>
           <p class="hint">abrí cualquier archivo</p>
         </div>
-        <div class="ctx" aria-hidden="true"><span>Abrir</span><span>Ver video</span><span>Copiar link</span><span>Compartir</span></div>
+        <div class="ctx" aria-hidden="true"><span>Abrir</span><span>Ver proceso</span><span>Copiar link</span><span>Compartir</span></div>
         <div class="files">
-          <a class="file" href="https://www.instagram.com/reel/DZoGkImAf59/" target="_blank" rel="noopener">
+          <button class="file" type="button" data-work="desdenova">
             <span class="thumb"><img src="img/desdenova.jpg" alt=""></span>
             <span class="name">Videoclip – Desdenova (2025)</span>
-            <span class="kind">grabación y edición · <em>ver en Instagram ↗</em></span>
-          </a>
-          <button class="file" type="button" data-video="v/edits-redes.mp4" data-title="edits_para_redes.mp4" data-poster="img/edits-redes.jpg">
-            <span class="thumb"><img src="img/edits-redes.jpg" alt=""></span>
-            <span class="name">Edits para redes</span>
-            <span class="kind">Premiere / CapCut · <em>ver video</em></span>
+            <span class="kind">After Effects · Premiere · <em>abrir</em></span>
           </button>
-          <a class="file" href="https://youtu.be/R94cJKrYKvE" target="_blank" rel="noopener">
+          <button class="file" type="button" data-work="cafe">
             <span class="thumb"><img src="img/cafe360.jpg" alt=""></span>
-            <span class="name">Video 360° – El café que nunca tomaste</span>
-            <span class="kind">edición · <em>ver en YouTube ↗</em></span>
-          </a>
-          <a class="file" href="https://drive.google.com/file/d/10rlkP6lEMDSpkdQDUp-o0hsnMUBIvqyX/view?usp=sharing" target="_blank" rel="noopener">
+            <span class="name">Video 360° – El último café (2026)</span>
+            <span class="kind">Blender · Premiere · <em>ver video</em></span>
+          </button>
+          <button class="file" type="button" data-work="swag">
             <span class="thumb"><img src="img/swag.jpg" alt=""></span>
-            <span class="name">Swag – marca de bebidas</span>
-            <span class="kind">diseño de producto · <em>ver afiche ↗</em></span>
-          </a>
-          <button class="file" type="button" data-video="v/piece99-reel.mp4" data-title="piece99_reel.mp4" data-poster="img/piece99.jpg" data-vertical="1">
+            <span class="name">Swag – marca de bebidas (2024)</span>
+            <span class="kind">Photoshop · Illustrator · <em>ver afiches</em></span>
+          </button>
+          <button class="file" type="button" data-work="piece99">
             <span class="thumb"><img src="img/piece99.jpg" alt=""></span>
-            <span class="name">Branding – piece99</span>
-            <span class="kind">diseño de marca y reel · <em>ver reel</em></span>
+            <span class="name">Branding – piece99 (2026)</span>
+            <span class="kind">marca ficticia · Premiere · <em>ver reel</em></span>
           </button>
         </div>
       </div>
@@ -343,15 +360,21 @@ dialog::backdrop { background: rgba(20,20,26,.55); backdrop-filter: blur(6px); -
 
 <footer>Anna Muñoz · 2026</footer>
 
-<dialog id="player" aria-label="Video">
+<dialog id="player" aria-label="Trabajo">
   <div class="win" id="win">
     <div class="bar">
       <button class="dot r" type="button" id="close" aria-label="Cerrar"></button>
       <span class="dot y"></span><span class="dot g"></span>
       <span class="ttl" id="ttl"></span>
     </div>
-    <video id="vid" controls playsinline preload="metadata"></video>
-    <div class="foot"><span id="cap"></span><a id="ext" href="#" target="_blank" rel="noopener" hidden>ver en Drive ↗</a></div>
+    <div class="stage" id="stage"></div>
+    <div class="foot">
+      <h3 id="cap"></h3>
+      <p class="course" id="course" hidden></p>
+      <div id="desc"></div>
+      <div class="tags" id="tags"></div>
+      <a id="ext" href="#" target="_blank" rel="noopener" hidden></a><a id="ext2" href="#" target="_blank" rel="noopener" hidden></a>
+    </div>
   </div>
 </dialog>
 
@@ -359,23 +382,128 @@ dialog::backdrop { background: rgba(20,20,26,.55); backdrop-filter: blur(6px); -
 
 <script>
 (function () {
-  var dlg = document.getElementById('player'), vid = document.getElementById('vid');
-  var ttl = document.getElementById('ttl'), cap = document.getElementById('cap'), ext = document.getElementById('ext'), win = document.getElementById('win');
+  var WORKS = {
+    teaser: {
+      type: 'video', src: 'v/lo-que-hay-detras-teaser.mp4', poster: 'img/lo-que-hay-detras.jpg', file: 'lo_que_hay_detras_teaser.mp4',
+      name: 'Teaser · Lo que hay detrás (2026)', course: 'Montaje y Edición 2 · Universidad de Palermo',
+      text: ['Para la materia Montaje y Edición 2 teníamos que hacer un documental. El nuestro se llama Lo que hay detrás y habla del consumo y de las redes: lo que mostramos online y quiénes somos cuando nadie nos está mirando.',
+             'Este es el teaser, que lo edité yo. Mezclé titulares sobre la adicción a las redes con clips tipo TikTok para armar el ritmo, y lo cierro con la pregunta del documental.'],
+      apps: ['pr'],
+      tags: ['edición', 'montaje', 'documental']
+    },
+    titulos: {
+      type: 'video', src: 'v/titulos-agustin.mp4', poster: 'img/titulos-agustin.jpg', file: 'titulos_lo_que_hay_detras.mp4',
+      name: 'Títulos · Lo que hay detrás (2026)', course: 'Montaje y Edición 2 · Universidad de Palermo',
+      text: ['Para la misma materia hicimos una serie de títulos en After Effects con motion graphics, para presentar a cada personaje del documental.',
+             'Este es el de Agustín, “el consumista”. Lo armé como un collage de papel: aparecen sus zapatillas, el celular, la play y los mensajes que recibe, hasta que entra su nombre con letras recortadas.'],
+      apps: ['ae'],
+      tags: ['motion graphics', 'títulos']
+    },
+    alianza: {
+      type: 'video', src: 'v/la-ultima-alianza-intro.mp4', poster: 'img/la-ultima-alianza.jpg', file: 'la_ultima_alianza_intro.mp4',
+      name: 'Intro · La última alianza (2026)',
+      text: ['Es la intro de una serie ficticia de Netflix, La última alianza, ambientada en la Edad Media entre Inglaterra y Francia.',
+             'La edición y la animación las hice en After Effects: el recorrido por el mapa con nubes y barcos, los castillos, la galería de retratos, las espadas y los créditos, hasta el título final entre llamas.', 'También armé una web de la serie, con los personajes, juegos y la galería.'],
+      apps: ['ae'],
+      tags: ['motion graphics', 'intro de serie'],
+      link: { href: 'https://claude.ai/artifact/CMW9BCfBmyr7DjYCb9j8eo', label: 'ver la web de la serie ↗' },
+      link2: { href: 'https://drive.google.com/file/d/10Z96W_5z4sR1mcmTiNTd3_64eZciDWOL/view?usp=sharing', label: 'ver la intro en Drive en calidad completa ↗' }
+    },
+    desdenova: {
+      type: 'image', src: 'img/desdenova.jpg', file: 'desdenova_videoclip',
+      name: 'Videoclip · Desdenova (2025)',
+      text: ['Videoclip para la banda Desdenova. Me encargué de la grabación y de la edición del video.'],
+      apps: ['ae', 'pr'],
+      tags: ['grabación', 'edición', 'videoclip'],
+      link: { href: 'https://www.instagram.com/reel/DZoGkImAf59/', label: 'ver el videoclip en Instagram ↗' }
+    },
+    cafe: {
+      type: 'youtube', id: 'R94cJKrYKvE', src: 'img/cafe360.jpg', file: 'el_ultimo_cafe_360.mp4',
+      name: 'Video 360° · El último café (2026)',
+      text: ['Un corto en 360° que hicimos para la facultad. Edité el material pensando en que se mira para todos lados.', 'Está subido a YouTube porque ahí se puede ver en 360: mientras se reproduce, arrastrás el video para mover la cámara.'],
+      apps: ['bl', 'pr'],
+      tags: ['video 360°', 'edición'],
+      link: { href: 'https://youtu.be/R94cJKrYKvE', label: 'ver en YouTube en 360° ↗' }
+    },
+    swag: {
+      type: 'gallery', srcs: ['img/swag-1.jpg', 'img/swag-2.jpg', 'img/swag-3.jpg', 'img/swag-5.jpg', 'img/swag-6.jpg', 'img/swag-7.jpg', 'img/swag-4.jpg'], file: 'swag_afiches',
+      name: 'Swag · marca de bebidas (2024)',
+      text: ['Swag es una marca de bebida que inventé. Diseñé el logo con estética graffiti y una serie de afiches, uno por sabor: Strawswag, Lemonswag, Berryswag, Orangeswag, Greenswag y Cherryswag.'],
+      apps: ['ps', 'ai'],
+      tags: ['branding', 'logo', 'afiches']
+    },
+    piece99: {
+      type: 'video', vertical: true, src: 'v/piece99-reel.mp4', file: 'piece99_reel.mp4',
+      name: 'Branding · piece99 (2026)',
+      text: ['piece99 es una marca ficticia de joyería en plata hecha a mano que armamos para la facultad. Trabajé en la identidad de la marca y edité este reel para Instagram.'],
+      apps: ['pr'],
+      tags: ['marca ficticia', 'branding', 'reel'],
+      link: { href: 'https://claude.ai/artifact/AbbSCqNsUFNC3CD6aV9Y3z', label: 'ver la web de piece99 ↗' }
+    }
+  };
 
-  document.querySelectorAll('[data-video]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      vid.src = el.dataset.video;
-      vid.poster = el.dataset.poster || '';
-      ttl.textContent = el.dataset.title;
-      var name = el.closest('.tile') ? el.closest('.tile').querySelector('.tag').textContent : el.querySelector('.name').textContent;
-      cap.textContent = name;
-      win.classList.toggle('vertical', !!el.dataset.vertical);
-      if (el.dataset.link) { ext.href = el.dataset.link; ext.hidden = false; } else { ext.hidden = true; }
-      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-      var p = vid.play(); if (p && p.catch) p.catch(function () {});
+  var APPS = {
+    pr: ['Pr', 'Premiere Pro', '#00005B', '#9999FF'],
+    ae: ['Ae', 'After Effects', '#00005B', '#D291FF'],
+    ps: ['Ps', 'Photoshop', '#001E36', '#31A8FF'],
+    ai: ['Ai', 'Illustrator', '#330000', '#FF9A00'],
+    bl: ['Bl', 'Blender', '#265787', '#F5792A']
+  };
+
+  var dlg = document.getElementById('player'), stage = document.getElementById('stage');
+  var ttl = document.getElementById('ttl'), cap = document.getElementById('cap'), course = document.getElementById('course');
+  var desc = document.getElementById('desc'), tags = document.getElementById('tags'), ext = document.getElementById('ext'), win = document.getElementById('win');
+
+  function el(tag, props) { var e = document.createElement(tag); for (var k in props) e[k] = props[k]; return e; }
+
+  function open(key) {
+    var w = WORKS[key]; if (!w) return;
+    stage.innerHTML = '';
+    if (w.type === 'video') {
+      var v = el('video', { src: w.src, poster: w.poster || '', controls: true, playsInline: true, preload: 'metadata' });
+      stage.appendChild(v);
+    } else if (w.type === 'youtube') {
+      var f = el('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + w.id + '?autoplay=1&rel=0', title: w.name, allowFullscreen: true });
+      f.setAttribute('allow', 'autoplay; fullscreen; gyroscope; accelerometer; encrypted-media; picture-in-picture');
+      stage.appendChild(f);
+    } else if (w.type === 'gallery') {
+      var g = el('div', { className: 'gallery' });
+      w.srcs.forEach(function (s) { g.appendChild(el('img', { src: s, alt: w.name })); });
+      stage.appendChild(g);
+      stage.appendChild(el('p', { className: 'hint', textContent: 'deslizá para ver todos →' }));
+    } else {
+      var im = el('img', { className: 'still', src: w.src, alt: w.name });
+      if (w.link) {
+        var a = el('a', { className: 'stillink', href: w.link.href, target: '_blank', rel: 'noopener', title: w.link.label });
+        a.appendChild(im); a.appendChild(el('span', { className: 'play' })); stage.appendChild(a);
+      } else stage.appendChild(im);
+    }
+    ttl.textContent = w.file;
+    cap.textContent = w.name;
+    course.hidden = !w.course; course.textContent = w.course || '';
+    desc.innerHTML = '';
+    w.text.forEach(function (t) { desc.appendChild(el('p', { textContent: t })); });
+    tags.innerHTML = '';
+    (w.apps || []).forEach(function (k) {
+      var a = APPS[k], chip = el('span', { className: 'app' });
+      chip.appendChild(el('b', { textContent: a[0], style: 'background:' + a[2] + ';color:' + a[3] }));
+      chip.appendChild(document.createTextNode(a[1]));
+      tags.appendChild(chip);
     });
+    (w.tags || []).forEach(function (t) { tags.appendChild(el('span', { textContent: t })); });
+    if (w.link) { ext.href = w.link.href; ext.textContent = w.link.label; ext.hidden = false; } else { ext.hidden = true; }
+    var ext2 = document.getElementById('ext2');
+    if (w.link2) { ext2.href = w.link2.href; ext2.textContent = w.link2.label; ext2.hidden = false; } else { ext2.hidden = true; }
+    win.classList.toggle('vertical', !!w.vertical);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    var vid = stage.querySelector('video');
+    if (vid) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  }
+
+  document.querySelectorAll('[data-work]').forEach(function (b) {
+    b.addEventListener('click', function () { open(b.dataset.work); });
   });
-  function close() { vid.pause(); vid.removeAttribute('src'); vid.load(); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  function close() { stage.innerHTML = ''; if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
   document.getElementById('close').addEventListener('click', close);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
   dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
@@ -406,3 +534,6 @@ dialog::backdrop { background: rgba(20,20,26,.55); backdrop-filter: blur(6px); -
   }
 })();
 </script>
+
+</body>
+</html>
