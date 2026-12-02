@@ -1,0 +1,408 @@
+<title>Anna Muñoz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one long macOS-desktop scroll — gray hero folder, then white sections with text-selection highlights */
+:root {
+  --paper: #ffffff;
+  --mist: #e8e8ec;
+  --ink: #141416;
+  --muted: #6b6b74;
+  --line: #e7e7ec;
+  --blue: #2f7fe0;
+  --blue-deep: #2a6fc9;
+  --blue-soft: #d6e7fd;
+  --yellow: #fff06a;
+  --yellow-bar: #f2c200;
+  --green: #bdf2a8;
+  --font: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--mist); }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { scroll-margin-top: 72px; }
+
+/* ---------- nav pills ---------- */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; justify-content: center; padding-block: 14px; pointer-events: none; }
+.nav ul { list-style: none; margin: 0; padding: 6px; display: flex; gap: 6px; border-radius: 999px; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.95); box-shadow: 0 8px 24px rgba(20,20,40,.08); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); pointer-events: auto; }
+.nav a { display: block; padding: 8px 20px; border-radius: 999px; text-decoration: none; font-size: 15px; color: #333; transition: background .2s, color .2s; white-space: nowrap; }
+.nav a:hover { background: rgba(47,127,224,.10); }
+.nav a.on { background: var(--blue); color: #fff; }
+
+/* ---------- hero ---------- */
+.hero { background: var(--mist); margin-top: calc(-1 * env(safe-area-inset-top, 0px) - 72px); padding-top: calc(env(safe-area-inset-top, 0px) + 110px); padding-bottom: 40px; }
+.hero .wrap { display: flex; flex-direction: column; align-items: center; gap: 48px; }
+.folder { position: relative; display: block; container-type: inline-size; width: min(820px, 100%); aspect-ratio: 860 / 620; text-decoration: none; filter: drop-shadow(0 28px 36px rgba(20,60,120,.22)); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.folder:hover { transform: translateY(-6px) rotate(-.6deg); }
+.folder .tab { position: absolute; left: 0; top: 0; width: 38%; height: 22%; background: var(--blue-deep); border-radius: 36px 36px 0 0; }
+.folder .back { position: absolute; left: 0; right: 0; top: 8%; bottom: 0; background: var(--blue-deep); border-radius: 0 38px 38px 38px; }
+.folder .front { position: absolute; left: 0; right: 0; top: 18%; bottom: 0; background: linear-gradient(#4597f0, var(--blue)); border-radius: 38px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 0 4%; transition: transform .35s cubic-bezier(.2,.8,.2,1); transform-origin: bottom center; }
+.folder:hover .front { transform: perspective(900px) rotateX(-9deg); }
+.folder h1 { margin: 0; white-space: nowrap; font-size: 13.5cqw; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.folder p { margin: .5em 0 0; font-size: max(15px, 4cqw); opacity: .95; }
+.folder .open { margin-top: 1.4em; font-size: max(12px, 1.8cqw); padding: .45em 1.2em; border-radius: 999px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.4); }
+
+.dock { display: flex; gap: 10px; padding: 12px 14px; border-radius: 30px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.95); box-shadow: 0 14px 40px rgba(0,0,0,.10); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.dock a { position: relative; flex: 0 0 auto; display: block; width: 64px; height: 64px; transition: transform .2s cubic-bezier(.2,.8,.2,1); transform-origin: bottom center; }
+.dock a:hover, .dock a:focus-visible { transform: scale(1.28) translateY(-6px); z-index: 2; }
+.dock img { width: 100%; height: 100%; display: block; }
+.dock .tip { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); background: rgba(30,30,34,.86); color: #fff; font-size: 12px; padding: 3px 10px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.dock a:hover .tip, .dock a:focus-visible .tip { opacity: 1; }
+@media (max-width: 700px) { .dock a { width: 46px; height: 46px; } .dock { gap: 6px; padding: 8px 10px; } .dock .tip { display: none; } }
+
+/* ---------- selection highlight title ---------- */
+.sel { position: relative; display: inline-block; padding: 0 .12em; margin: 0 .1em; background: linear-gradient(var(--hl, var(--blue-soft)), var(--hl, var(--blue-soft))) 0 58% / 100% 74% no-repeat; }
+.sel::before, .sel::after { content: ""; position: absolute; width: 6px; background: var(--bar, var(--blue)); border-radius: 3px; top: 16%; bottom: 4%; }
+.sel::before { left: -3px; }
+.sel::after { right: -3px; }
+.sel i { position: absolute; width: .14em; height: .14em; min-width: 14px; min-height: 14px; border-radius: 50%; background: var(--bar, var(--blue)); }
+.sel i:first-child { left: -3px; top: 16%; transform: translate(-40%, -80%); }
+.sel i:last-child { right: -3px; bottom: 4%; transform: translate(40%, 80%); }
+.sel.yellow { --hl: #fff3a6; --bar: var(--yellow-bar); }
+.h-big { font-weight: 400; letter-spacing: -.02em; line-height: 1.05; margin: 0; text-wrap: balance; }
+
+/* ---------- sobre mí ---------- */
+.about { padding-block: 120px 100px; }
+.about .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
+.about .left { display: flex; flex-direction: column; align-items: center; gap: 34px; }
+.about .finder { width: min(340px, 70vw); mix-blend-mode: multiply; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.about .finder:hover { transform: rotate(-4deg) scale(1.03); }
+.tools { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.tools small { color: var(--muted); font-size: 14px; }
+.tools .pill { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 12px 22px 12px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.07); }
+.tools img { width: 50px; height: 50px; }
+.tools span { font-size: 16px; color: #333; padding-left: 4px; }
+.about h2 { font-size: clamp(56px, 8vw, 110px); }
+.about .hi { color: var(--blue); font-weight: 700; font-size: 22px; margin: 28px 0 6px; }
+.about .bio { color: #444; font-size: 18px; max-width: 62ch; margin: 0; }
+.about .bio + .bio { margin-top: 10px; }
+.facts { margin-top: 22px; display: grid; gap: 22px; }
+.facts h3 { margin: 0 0 12px; font-size: 18px; font-weight: 700; }
+.edu { display: grid; gap: 14px; }
+.edu div { display: flex; gap: 14px; align-items: center; }
+.edu img { width: 46px; height: 46px; flex: none; }
+.edu p { margin: 0; color: #555; font-size: 15px; line-height: 1.45; min-width: 0; }
+.edu b { color: var(--ink); font-weight: 500; }
+.langs { display: flex; gap: 10px; flex-wrap: wrap; }
+.langs span { background: var(--blue); color: #fff; padding: 8px 20px; border-radius: 999px; font-size: 15px; }
+@media (max-width: 860px) { .about .wrap { grid-template-columns: 1fr; gap: 48px; } .about { padding-block: 80px 60px; } }
+
+/* ---------- trabajos (índice) ---------- */
+.works { padding-block: 80px 100px; text-align: center; }
+.works h2 { font-size: clamp(64px, 11vw, 170px); }
+.works .sub { color: var(--muted); margin: 6px 0 0; }
+.tiles { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; text-align: left; }
+.tile { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.tile .num { align-self: flex-start; color: #8a8a92; font-size: 15px; }
+.tile button { all: unset; cursor: pointer; display: block; width: 100%; padding: 24px; border-radius: 30px; background: #f1f1f4; transition: transform .3s cubic-bezier(.2,.8,.2,1), background .3s; box-sizing: border-box; }
+.tile button:hover { transform: translateY(-6px); background: #ebebf0; }
+.tile button:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.shot { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 18px 34px rgba(0,0,0,.22); }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.tile button:hover .shot img { transform: scale(1.05); }
+.play { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.25); transition: transform .25s; }
+.play::after { content: ""; margin-left: 5px; border-left: 18px solid var(--ink); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.tile button:hover .play { transform: scale(1.12); }
+.tag { display: inline-block; margin-top: 18px; padding: 7px 20px; border-radius: 999px; font-size: 16px; color: #222; text-align: center; }
+.tile .meta { color: var(--muted); font-size: 14px; text-align: center; }
+@media (max-width: 860px) { .tiles { grid-template-columns: 1fr; gap: 44px; max-width: 520px; margin-inline: auto; } }
+
+/* ---------- más trabajos (desktop de archivos) ---------- */
+.more { padding-block: 60px 100px; }
+.desk { position: relative; }
+.desk .center { text-align: center; }
+.desk h2 { font-size: clamp(56px, 8vw, 132px); }
+.desk .hint { color: var(--muted); margin: 18px 0 0; font-size: 15px; }
+.files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; margin-top: 44px; }
+.file { display: flex; flex-direction: column; align-items: center; gap: 12px; text-decoration: none; text-align: center; cursor: pointer; background: none; border: 0; padding: 0; }
+.file .thumb { display: block; width: 100%; max-width: 260px; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 12px 30px rgba(0,0,0,.18); background: #000; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+.file .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.file:hover .thumb { transform: translateY(-6px) rotate(var(--r, -2deg)); box-shadow: 0 20px 40px rgba(0,0,0,.22); }
+.file .name { font-weight: 700; font-size: 16px; line-height: 1.3; color: #222; padding: 2px 8px; border-radius: 6px; transition: background .2s, color .2s; }
+.file:hover .name, .file:focus-visible .name { background: var(--blue); color: #fff; }
+.file .kind { font-size: 14px; color: #888; margin-top: -8px; }
+.file .kind em { font-style: normal; color: var(--blue); }
+.ctx { display: none; }
+@media (min-width: 1000px) {
+  .desk { height: 820px; }
+  .desk .center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 640px; }
+  .files { display: block; margin: 0; }
+  .file { position: absolute; width: 300px; }
+  .file:nth-child(1) { left: 4%;  top: 2%;  --r: -3deg; }
+  .file:nth-child(2) { left: 0;   top: 50%; --r: 2deg; }
+  .file:nth-child(3) { right: 3%; top: 0;   --r: 3deg; }
+  .file:nth-child(4) { right: 0;  top: 48%; --r: -2deg; }
+  .file:nth-child(5) { left: calc(50% - 150px); bottom: 0; --r: -3deg; }
+  .ctx { display: block; position: absolute; left: calc(4% + 300px); top: 30px; width: 170px; padding: 6px; border-radius: 12px; background: rgba(255,255,255,.96); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.14); font-size: 15px; color: #222; pointer-events: none; }
+  .ctx span { display: block; padding: 3px 12px; border-radius: 6px; }
+  .ctx span:first-child { background: var(--blue); color: #fff; }
+}
+
+/* ---------- contacto ---------- */
+.contact { padding-block: 100px 70px; text-align: center; }
+.contact h2 { font-size: clamp(64px, 11vw, 170px); }
+.contact .note { color: #555; font-size: 19px; margin: 34px 0 0; }
+.btns { display: inline-flex; margin-top: 30px; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.08); overflow: hidden; max-width: 100%; }
+.btns a, .btns button { display: block; padding: 14px 30px; text-decoration: none; font-size: 17px; background: none; border: 0; cursor: pointer; transition: background .2s, color .2s; white-space: nowrap; }
+.btns > * + * { border-left: 1px solid var(--line); }
+.btns a:hover, .btns button:hover { background: var(--blue); color: #fff; }
+@media (max-width: 520px) { .btns a, .btns button { padding: 12px 16px; font-size: 15px; } }
+.data { margin-top: 34px; display: flex; justify-content: center; gap: 10px 34px; flex-wrap: wrap; color: #777; font-size: 16px; }
+.data span { user-select: all; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+footer { text-align: center; color: #9a9aa2; font-size: 13px; padding-block: 30px 40px; }
+
+/* ---------- ventana de video ---------- */
+dialog { border: 0; padding: 0; background: transparent; width: min(1040px, calc(100vw - 32px)); max-height: calc(100vh - 40px); overflow: visible; }
+dialog::backdrop { background: rgba(20,20,26,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.win { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.4); }
+.win .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #f3f3f5; border-bottom: 1px solid var(--line); }
+.win .dot { width: 13px; height: 13px; border-radius: 50%; border: 0; padding: 0; flex: none; }
+.win .r { background: #ff5f57; cursor: pointer; }
+.win .y { background: #febc2e; }
+.win .g { background: #28c840; }
+.win .ttl { flex: 1; text-align: center; font-size: 14px; color: #555; margin-right: 55px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.win video { display: block; width: 100%; max-height: calc(100vh - 160px); background: #000; }
+.win .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; font-size: 15px; flex-wrap: wrap; }
+.win .foot a { color: var(--blue); }
+.win.vertical { max-width: 420px; margin: 0 auto; }
+</style>
+
+<nav class="nav" aria-label="Secciones">
+  <ul>
+    <li><a href="#sobre-mi" data-sec="sobre-mi">sobre mí</a></li>
+    <li><a href="#trabajos" data-sec="trabajos">trabajos</a></li>
+    <li><a href="#contacto" data-sec="contacto">contacto</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <a class="folder" href="#trabajos" aria-label="Anna Muñoz, abrir trabajos">
+      <span class="tab"></span><span class="back"></span>
+      <span class="front">
+        <h1>Anna Muñoz</h1>
+        <p>Diseño Digital</p>
+        <span class="open">abrir carpeta ↓</span>
+      </span>
+    </a>
+    <nav class="dock" aria-label="Dock">
+      <a href="#sobre-mi"><img src="img/finder.png" alt="Sobre mí"><span class="tip">sobre mí</span></a>
+      <a href="#sobre-mi"><img src="img/calendario.png" alt="Educación"><span class="tip">educación</span></a>
+      <a href="#trabajos"><img src="img/fotos.png" alt="Trabajos"><span class="tip">trabajos</span></a>
+      <a href="#mas-trabajos"><img src="img/appstore.png" alt="Diseño"><span class="tip">diseño</span></a>
+      <a href="#trabajos"><img src="img/camara.png" alt="Videos"><span class="tip">videos</span></a>
+      <a href="#mas-trabajos"><img src="img/drive.png" alt="Más trabajos"><span class="tip">más trabajos</span></a>
+      <a href="#sobre-mi"><img src="img/premiere.png" alt="Premiere Pro"><span class="tip">Premiere Pro</span></a>
+      <a href="#sobre-mi"><img src="img/aftereffects.png" alt="After Effects"><span class="tip">After Effects</span></a>
+      <a href="#sobre-mi"><img src="img/photoshop.png" alt="Photoshop"><span class="tip">Photoshop</span></a>
+      <a href="#sobre-mi"><img src="img/illustrator.png" alt="Illustrator"><span class="tip">Illustrator</span></a>
+      <a href="#contacto"><img src="img/papelera.png" alt="Contacto"><span class="tip">contacto</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="about" id="sobre-mi">
+    <div class="wrap">
+      <div class="left">
+        <img class="finder" src="img/messenger.png" alt="">
+        <div class="tools">
+          <small>herramientas</small>
+          <div class="pill">
+            <img src="img/premiere.png" alt="Premiere Pro">
+            <img src="img/aftereffects.png" alt="After Effects">
+            <img src="img/photoshop.png" alt="Photoshop">
+            <img src="img/illustrator.png" alt="Illustrator">
+            <span>+ Blender · CapCut</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="h-big"><span class="sel"><i></i>sobre mí<i></i></span></h2>
+        <p class="hi">Hola, soy Anna.</p>
+        <p class="bio">Estudio Diseño Digital en la Universidad de Palermo y hago edición audiovisual y diseño gráfico freelance para artistas y proyectos de la facultad.</p>
+        <p class="bio">Me interesa seguir creciendo en el ámbito del diseño, el montaje y la postproducción.</p>
+        <div class="facts">
+          <div>
+            <h3>Educación</h3>
+            <div class="edu">
+              <div><img src="img/carpeta.png" alt=""><p><b>Diseño Digital (en curso)</b><br>Universidad de Palermo, 2024 – actualidad</p></div>
+              <div><img src="img/carpeta.png" alt=""><p><b>Secundario</b><br>Colegio Santa Rosa de Lima (Economía), 2018 – 2023</p></div>
+            </div>
+          </div>
+          <div>
+            <h3>Idiomas</h3>
+            <div class="langs"><span>Español · nativo</span><span>Inglés · intermedio alto</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="works" id="trabajos">
+    <div class="wrap">
+      <h2 class="h-big">trabajos</h2>
+      <p class="sub">tocá uno para verlo</p>
+      <div class="tiles">
+        <div class="tile">
+          <span class="num">(01)</span>
+          <button type="button" data-video="v/lo-que-hay-detras-teaser.mp4" data-title="lo_que_hay_detras_teaser.mp4" data-poster="img/lo-que-hay-detras.jpg">
+            <span class="shot"><img src="img/lo-que-hay-detras.jpg" alt="Frame del teaser Lo que hay detrás"><span class="play"></span></span>
+          </button>
+          <span class="tag" style="background: var(--yellow)">teaser · Lo que hay detrás</span>
+          <span class="meta">documental · edición</span>
+        </div>
+        <div class="tile">
+          <span class="num">(02)</span>
+          <button type="button" data-video="v/titulos-agustin.mp4" data-title="titulos_lo_que_hay_detras.mp4" data-poster="img/titulos-agustin.jpg">
+            <span class="shot"><img src="img/titulos-agustin.jpg" alt="Frame de la secuencia de títulos"><span class="play"></span></span>
+          </button>
+          <span class="tag" style="background: var(--green)">títulos · After Effects</span>
+          <span class="meta">secuencia de títulos del documental</span>
+        </div>
+        <div class="tile">
+          <span class="num">(03)</span>
+          <button type="button" data-video="v/la-ultima-alianza-intro.mp4" data-title="la_ultima_alianza_intro.mp4" data-poster="img/la-ultima-alianza.jpg" data-link="https://drive.google.com/file/d/10Z96W_5z4sR1mcmTiNTd3_64eZciDWOL/view?usp=sharing">
+            <span class="shot"><img src="img/la-ultima-alianza.jpg" alt="Frame de la intro de La última alianza"><span class="play"></span></span>
+          </button>
+          <span class="tag" style="background: var(--blue-soft)">intro · La última alianza</span>
+          <span class="meta">intro de serie · edición y motion</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="more" id="mas-trabajos">
+    <div class="wrap">
+      <div class="desk">
+        <div class="center">
+          <h2 class="h-big">más<br><span class="sel"><i></i>trabajos<i></i></span></h2>
+          <p class="hint">abrí cualquier archivo</p>
+        </div>
+        <div class="ctx" aria-hidden="true"><span>Abrir</span><span>Ver video</span><span>Copiar link</span><span>Compartir</span></div>
+        <div class="files">
+          <a class="file" href="https://www.instagram.com/reel/DZoGkImAf59/" target="_blank" rel="noopener">
+            <span class="thumb"><img src="img/desdenova.jpg" alt=""></span>
+            <span class="name">Videoclip – Desdenova (2025)</span>
+            <span class="kind">grabación y edición · <em>ver en Instagram ↗</em></span>
+          </a>
+          <button class="file" type="button" data-video="v/edits-redes.mp4" data-title="edits_para_redes.mp4" data-poster="img/edits-redes.jpg">
+            <span class="thumb"><img src="img/edits-redes.jpg" alt=""></span>
+            <span class="name">Edits para redes</span>
+            <span class="kind">Premiere / CapCut · <em>ver video</em></span>
+          </button>
+          <a class="file" href="https://youtu.be/R94cJKrYKvE" target="_blank" rel="noopener">
+            <span class="thumb"><img src="img/cafe360.jpg" alt=""></span>
+            <span class="name">Video 360° – El café que nunca tomaste</span>
+            <span class="kind">edición · <em>ver en YouTube ↗</em></span>
+          </a>
+          <a class="file" href="https://drive.google.com/file/d/10rlkP6lEMDSpkdQDUp-o0hsnMUBIvqyX/view?usp=sharing" target="_blank" rel="noopener">
+            <span class="thumb"><img src="img/swag.jpg" alt=""></span>
+            <span class="name">Swag – marca de bebidas</span>
+            <span class="kind">diseño de producto · <em>ver afiche ↗</em></span>
+          </a>
+          <button class="file" type="button" data-video="v/piece99-reel.mp4" data-title="piece99_reel.mp4" data-poster="img/piece99.jpg" data-vertical="1">
+            <span class="thumb"><img src="img/piece99.jpg" alt=""></span>
+            <span class="name">Branding – piece99</span>
+            <span class="kind">diseño de marca y reel · <em>ver reel</em></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <h2 class="h-big"><span class="sel"><i></i>contacto<i></i></span></h2>
+      <p class="note">Cualquier duda o consulta sobre diseño o edición, escribime.</p>
+      <div class="btns">
+        <a href="https://wa.me/5491124564356" target="_blank" rel="noopener">WhatsApp</a>
+        <button type="button" id="copy-mail">Mail</button>
+        <a href="https://www.instagram.com/portfolio.amunoz" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div class="data">
+        <span>11 2456-4356</span>
+        <span>annavimunoz@gmail.com</span>
+        <span>Vicente López, Buenos Aires</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Anna Muñoz · 2026</footer>
+
+<dialog id="player" aria-label="Video">
+  <div class="win" id="win">
+    <div class="bar">
+      <button class="dot r" type="button" id="close" aria-label="Cerrar"></button>
+      <span class="dot y"></span><span class="dot g"></span>
+      <span class="ttl" id="ttl"></span>
+    </div>
+    <video id="vid" controls playsinline preload="metadata"></video>
+    <div class="foot"><span id="cap"></span><a id="ext" href="#" target="_blank" rel="noopener" hidden>ver en Drive ↗</a></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var dlg = document.getElementById('player'), vid = document.getElementById('vid');
+  var ttl = document.getElementById('ttl'), cap = document.getElementById('cap'), ext = document.getElementById('ext'), win = document.getElementById('win');
+
+  document.querySelectorAll('[data-video]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      vid.src = el.dataset.video;
+      vid.poster = el.dataset.poster || '';
+      ttl.textContent = el.dataset.title;
+      var name = el.closest('.tile') ? el.closest('.tile').querySelector('.tag').textContent : el.querySelector('.name').textContent;
+      cap.textContent = name;
+      win.classList.toggle('vertical', !!el.dataset.vertical);
+      if (el.dataset.link) { ext.href = el.dataset.link; ext.hidden = false; } else { ext.hidden = true; }
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      var p = vid.play(); if (p && p.catch) p.catch(function () {});
+    });
+  });
+  function close() { vid.pause(); vid.removeAttribute('src'); vid.load(); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  document.getElementById('close').addEventListener('click', close);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+
+  var toast = document.getElementById('toast'), tt;
+  function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 2200); }
+  document.getElementById('copy-mail').addEventListener('click', function () {
+    var mail = 'annavimunoz@gmail.com';
+    try {
+      navigator.clipboard.writeText(mail).then(function () { say('Mail copiado: ' + mail); }, function () { say(mail); });
+    } catch (e) { say(mail); }
+  });
+
+  // pastilla activa según la sección que se ve
+  var links = document.querySelectorAll('.nav a');
+  var map = { 'sobre-mi': 'sobre-mi', 'trabajos': 'trabajos', 'mas-trabajos': 'trabajos', 'contacto': 'contacto' };
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var key = map[en.target.id];
+          links.forEach(function (a) { a.classList.toggle('on', a.dataset.sec === key); });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
+    new IntersectionObserver(function (en) { if (en[0].isIntersecting) links.forEach(function (a) { a.classList.remove('on'); }); }, { rootMargin: '-45% 0px -50% 0px' }).observe(document.getElementById('inicio'));
+  }
+})();
+</script>
